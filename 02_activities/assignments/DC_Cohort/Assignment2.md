@@ -57,6 +57,11 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 
 ```
 Your answer...
+Type 1 - Overwrite
+The CUSTOMER_ADDRESS table has one row per customer, and when their address changes, the old address is simply overwritten. No history is kept. This type is simple to implement, but you permanently lose the old data.
+
+Type 2 - Retain changes
+The table allows multiple rows per customer. Each row has additional columns like 'effective_date', 'expiry_date', and potentially an 'current' flag. So, when an address changes, the old row is essentially cl;osed (i.e., an expiry date is inputted, and the current flage = 0) and a new row is inserted. Full history can be preserved.
 ```
 
 ***
@@ -192,4 +197,9 @@ Consider, for example, concepts of labour, bias, LLM proliferation, moderating c
 
 ```
 Your thoughts...
+The article highlights how systems like ImageNet were built on the work of thousands of low-paid crowdworkers categorizing images, oftne under poor conditions for minimal pay. This raises serious concerns about fair compensation and credit. The outputs that emerge from this intense labour, sophisticated neural networks worth billions and fame for the spearheading professor, generate wealth tha almost never flows back to the poeple who made them possible. This also makes me reconsider the data cleaning and training processes that happen within our lab. To be frank, we often assign undergraduate students or even volunteers to spend hours a week to tag photos of food packages to identify elements of food marketing and labels, as well as flag outliers in our nutrient database, while we post-graduate students, post-docs, and professors, leverage these cleaned databases to run more 'complex' analyses that get published and recognized. However, in reality, it is because of the hard work and labour of our undergraduate students and volunteers that our analyses and work are even made possibe. We really need to do a better job recognizing and compensating their efforts.
+
+Another issue important to this story is the concept of embedded bias, which was also touched upon in last week's ethics writeup. Because humans are the ones labelling and tagging data, human prejudices can get embedded directly into models. If labellers consistently associate certain images, words, or concepts with particular groups, the model learns and amplifies those associations. And as thse models are deployed at massive scale, as we are seeing today, small biases become large societal level problems. For example, a hiring algorithm trained on biased data might reject thousands of qualified candidates; or a content moderation model trianed on subjective lables might silence certain communities. 
+
+Perhaps the deepest issue is one of transparency and accountability ... or perhaps ignorance. Users almost blindly interact with AI systems these days as if they are neutral, objective tools. But they are anything but. They encode the priorities of whoever funded them, built them, and labelled their data. Without transparency from suppliers and intentionality of users to be educated about their choices, society will continue to run under these embedded biases that will eventually shape individuals' lives and society's values, cultures, and governance. 
 ```
